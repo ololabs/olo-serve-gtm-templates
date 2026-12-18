@@ -22,7 +22,12 @@ Serve apps are built with CapacitorJS, a hybrid framework that runs web content 
 - Platform detection happens automatically via `window.Olo.data.device` properties
 - **Do NOT create native iOS or Android GTM containers** - they will not work with Serve
 
+**Known limitation: iOS app.** Google Analytics 4 events from the Serve iOS app do not currently reach Google Analytics. Serve web and the Serve Android app are not affected. We plan to resolve this in the future.
+
 ## Changelog
+* Dec 18, 2026
+  * Call out - Google Analytics 4 events from the Serve iOS app do not currently reach Google Analytics. Serve web and the Serve Android app are not affected. We plan to resolve this in the future.
+
 * Oct 3, 2024
   * Adding missing measurementIdOverride key, for the rest of the templates, that was causing issues while importing the container. 
 
@@ -50,7 +55,7 @@ Serve apps are built with CapacitorJS, a hybrid framework that runs web content 
 
 ## Simple Setup
 
-The fastest way to get started with Olo Serve and GTM is to [import a container configuration](https://support.google.com/tagmanager/answer/6106997?hl=en#import) from [our Github repository](https://github.com/ololabs/olo-serve-gtm-templates/tree/main/container). This will install the Olo Serve GTM templates and add the appropriate triggers, variables, and tags to track interactions with Serve via Google Analytics. The configurations are ideal for new or existing GTM setups. Additionally, they can be used to configure Serve App analytics for iOS and Android.
+The fastest way to get started with Olo Serve and GTM is to [import a container configuration](https://support.google.com/tagmanager/answer/6106997?hl=en#import) from [our Github repository](https://github.com/ololabs/olo-serve-gtm-templates/tree/main/container). This will install the Olo Serve GTM templates and add the appropriate triggers, variables, and tags to track interactions with Serve via Google Analytics. The configurations are ideal for new or existing GTM setups. Additionally, they can be used to configure Serve App analytics for Android. iOS is not currently supported (see the [Introduction](#introduction)); we plan to resolve this in the future.
 
 If you are worried about importing a configuration conflicting with your existing GTM setup, follow one of the manual setup instructions below.
 
@@ -155,6 +160,8 @@ Before you add tags for sending data to GA, you need to add triggers that will b
 #### 4a. Serve App
 
 If you are using Serve App, you need to differentiate between data from the web and iOS/Android apps. To achieve this, you must define the conditions for when to fire a tag.
+
+Note: Google Analytics 4 events from the Serve iOS app do not currently reach Google Analytics (see the [Introduction](#introduction)).
 
 ![Configure custom event for Android](./images/manual/4.4.png)
 
